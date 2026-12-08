@@ -1,18 +1,21 @@
 #include <Arduino.h>
+#include "motor.h"
 
-// put function declarations here:
-int myFunction(int, int);
+Motor leftMotor(25, 26);   // 引脚 25、26，PWM 通道 0、1
 
 void setup() {
-  // put your setup code here, to run once:
-  int result = myFunction(2, 3);
+    Serial.begin(115200);
+    leftMotor.begin();
+    Serial.println("Ready. Type a number between -1 and 1:");
 }
 
 void loop() {
-  // put your main code here, to run repeatedly:
-}
+    if (Serial.available()) {
+        String line = Serial.readStringUntil('\n');  // 读一整行
+        line.trim();                                 // 去掉首尾的空格和 \r
+        if (line.length() == 0) return;              // 空行就忽略
 
-// put function definitions here:
-int myFunction(int x, int y) {
-  return x + y;
+        float cmd = line.toFloat();
+        leftMotor.setSpeed(cmd);
+    }
 }
